@@ -1,0 +1,29 @@
+REVISI SIMIAN ART DIGITAL PRINTING
+
+Perubahan:
+1. Modul Pengeluaran hanya dapat diakses oleh Owner melalui middleware peran:owner.
+2. Owner dapat mencatat tanggal/waktu, kategori, uraian, nominal, sumber dana (kas/rekening), metode pembayaran opsional, dan catatan.
+3. Riwayat pengeluaran dapat difilter berdasarkan rentang tanggal.
+4. Saldo kas dihitung dari seluruh pembayaran bermetode tunai dikurangi pengeluaran bersumber kas.
+5. Saldo rekening dihitung dari pembayaran bermetode transfer/QRIS dikurangi pengeluaran bersumber rekening.
+6. Dashboard Owner menampilkan pengeluaran hari ini/bulan ini, saldo kas, saldo rekening, dan total saldo.
+7. Nama petugas pelayanan/produksi (satu orang) dan desainer (opsional) disimpan terpisah pada pesanan dan ditampilkan di invoice.
+
+Asumsi pemetaan sumber dana pemasukan:
+- Pembayaran tunai masuk ke kas.
+- Pembayaran transfer dan QRIS masuk ke rekening.
+Pemetaan ini mengikuti jenis metode pembayaran yang sudah tersedia dalam proyek.
+
+Catatan saldo:
+Saldo yang ditampilkan adalah akumulasi arus transaksi yang tercatat sejak sistem digunakan. Saldo awal kas/rekening belum ditambahkan karena nominal saldo awal belum diberikan.
+
+Cara menerapkan:
+1. Cadangkan database terlebih dahulu.
+2. Ekstrak ZIP dan ganti folder proyek dengan versi revisi (jangan timpa file .env lokal).
+3. Jalankan: php artisan migrate
+4. Jalankan aplikasi dan masuk sebagai Owner untuk membuka menu Pengeluaran.
+
+Batas pengujian:
+- Sintaks PHP pada file yang diubah telah diperiksa dengan php -l.
+- Arsip ZIP diperiksa integritasnya.
+- Pengujian fitur melalui browser dan test suite Laravel belum dilakukan karena dependensi vendor tidak disertakan dalam arsip.
